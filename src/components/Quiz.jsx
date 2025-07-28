@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 
 const quizData = [
   {
@@ -86,14 +86,11 @@ const quizData = [
   },
 ];
 
-var optionSelected = "";
-
-const handleSelectedOption = (option) => {
-  console.log(option);
-  optionSelected = option;
-};
-
 const Quiz = () => {
+  const [optionSelected, setOptionSelected] = useState("");
+  const handleSelectedOption = (option) => {
+    setOptionSelected(option);
+  };
   return (
     <div>
       <h2>Question 1</h2>

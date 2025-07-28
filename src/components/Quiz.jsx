@@ -87,7 +87,14 @@ const quizData = [
 ];
 
 const Quiz = () => {
-  return <div>Quiz</div>;
+  return (
+    <div>
+      <h2>Question 1</h2>
+      <p className="question">{quizData[0].question}</p>
+
+      <button className="option">A.</button>
+    </div>
+  );
 };
 
 export default Quiz;

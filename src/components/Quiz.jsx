@@ -86,8 +86,11 @@ const quizData = [
   },
 ];
 
+var optionSelected = "";
+
 const handleSelectedOption = (option) => {
   console.log(option);
+  optionSelected = option;
 };
 
 const Quiz = () => {
@@ -105,6 +108,8 @@ const Quiz = () => {
           {option}
         </button>
       ))}
+
+      <p>Câu trả lời của bạn: {optionSelected}</p>
 
       <div className="nav-buttons">
         <button> Quay Lại </button>

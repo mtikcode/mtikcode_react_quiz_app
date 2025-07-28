@@ -95,6 +95,11 @@ const Quiz = () => {
       {quizData[0].options.map((option) => (
         <button className="option">{option}</button>
       ))}
+
+      <div className="nav-buttons">
+        <button> Quay Lại </button>
+        <button> Kế Tiếp </button>
+      </div>
     </div>
   );
 };

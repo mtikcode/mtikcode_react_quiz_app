@@ -86,6 +86,10 @@ const quizData = [
   },
 ];
 
+const handleSelectedOption = (option) => {
+  console.log(option);
+};
+
 const Quiz = () => {
   return (
     <div>
@@ -93,7 +97,13 @@ const Quiz = () => {
       <p className="question">{quizData[0].question}</p>
 
       {quizData[0].options.map((option) => (
-        <button className="option">{option}</button>
+        <button
+          key={option}
+          className="option"
+          onClick={() => handleSelectedOption(option)}
+        >
+          {option}
+        </button>
       ))}
 
       <div className="nav-buttons">

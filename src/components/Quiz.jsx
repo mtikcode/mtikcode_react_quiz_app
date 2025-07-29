@@ -106,7 +106,11 @@ const Quiz = () => {
         </button>
       ))}
 
-      <p>Câu trả lời của bạn: {optionSelected}</p>
+      {optionSelected === quizData[0].answer ? (
+        <p className="correct-answer">Câu trả lời của bạn chính xác</p>
+      ) : (
+        <p className="incorrect-answer">Câu trả lời của bạn chưa chính xác</p>
+      )}
 
       <div className="nav-buttons">
         <button> Quay Lại </button>

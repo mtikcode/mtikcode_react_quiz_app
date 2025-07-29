@@ -104,3 +104,11 @@ h2 {
   text-align: center;
   margin: 20px 0;
 }
+
+.correct-answer {
+  color: oklch(70.4% 0.14 182.503);
+}
+
+.incorrect-answer {
+  color: oklch(64.5% 0.246 16.439);
+}

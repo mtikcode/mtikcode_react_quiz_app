@@ -10,7 +10,7 @@ body {
 /* Container styling for the app */
 .app-container {
   max-width: 600px;
-  margin: 50px auto;
+  margin: 100px auto;
   background: #fff;
   padding: 30px;
   border-radius: 10px;
@@ -82,12 +82,11 @@ h2 {
 }
 
 /* Restart button styling */
-.restart-button {
+.result-button {
   display: block;
-  margin: 20px auto;
   padding: 10px 20px;
   border: none;
-  background: #42a5f5;
+  background: oklch(55.4% 0.046 257.417);
   color: white;
   border-radius: 6px;
   cursor: pointer;
@@ -95,7 +94,7 @@ h2 {
   transition: background 0.3s;
 }
 
-.restart-button:hover {
+.result-button:hover {
   background: #1e88e5;
 }
 
@@ -117,4 +116,10 @@ h2 {
 p.result {
   text-align: center;
   margin: 40px;
+}
+
+.resultButtonsContainer {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
 }

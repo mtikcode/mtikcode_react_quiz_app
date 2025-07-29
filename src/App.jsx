@@ -3,7 +3,7 @@ import Result from "./components/Result";
 
 function App() {
   return (
-    <div className="app-container">
+    <div className="container">
       <h1>Quiz Vui Lập Trình</h1>
       <Quiz />
     </div>

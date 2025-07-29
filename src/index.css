@@ -8,7 +8,7 @@ body {
 }
 
 /* Container styling for the app */
-.app-container {
+.container {
   max-width: 600px;
   margin: 100px auto;
   background: #fff;
@@ -81,7 +81,6 @@ h2 {
   cursor: not-allowed;
 }
 
-/* Restart button styling */
 .result-button {
   display: block;
   padding: 10px 20px;

@@ -87,10 +87,15 @@ const quizData = [
 ];
 
 const Quiz = () => {
+  const [userAnswers, setUserAnswers] = useState(
+    Array.from({ length: quizData.length })
+  );
+
   const [optionSelected, setOptionSelected] = useState("");
   const handleSelectedOption = (option) => {
     setOptionSelected(option);
   };
+
   return (
     <div>
       <h2>Question 1</h2>

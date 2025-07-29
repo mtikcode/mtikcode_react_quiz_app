@@ -158,6 +158,11 @@ const Quiz = () => {
     setScore(0);
   };
 
+  const reWatch = () => {
+    setCurrentQuestion(0);
+    setIsQuizEnded(false);
+  };
+
   // effect for question change
   useEffect(() => {
     const answer = Number(userAnswers[currentQuestion]);
@@ -184,6 +189,7 @@ const Quiz = () => {
         score={score}
         totalQuestionNum={quizData.length}
         restartQuiz={restartQuiz}
+        reWatch={reWatch}
       />
     );
   }

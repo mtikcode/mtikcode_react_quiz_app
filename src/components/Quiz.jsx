@@ -98,6 +98,8 @@ const Quiz = () => {
 
   const [isQuizEnded, setIsQuizEnded] = useState(false);
 
+  const [score, setScore] = useState(0);
+
   const handleSelectedOption = (option, index) => {
     setOptionSelected(option);
 
@@ -148,6 +150,7 @@ const Quiz = () => {
     }
   };
 
+  // effect for question change
   useEffect(() => {
     const answer = Number(userAnswers[currentQuestion]);
     const pastOptionSelected = quizData[currentQuestion].options[answer];
@@ -157,13 +160,21 @@ const Quiz = () => {
     } else {
       setOptionSelected("");
     }
-  }, [currentQuestion, userAnswers]);
+  }, [currentQuestion]);
+
+  // effect for selectedOption change
+  useEffect(() => {
+    // update score if the ans is correct
+    if (optionSelected === quizData[currentQuestion].answer) {
+      setScore((prev) => prev + 1);
+    }
+  }, [optionSelected]);
 
   if (isQuizEnded) {
     return (
       <Result
-        score="2"
-        totalQuestionNum="10"
+        score={score}
+        totalQuestionNum={quizData.length}
       />
     );
   }

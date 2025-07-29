@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import Result from "./Result";
 
 const quizData = [
   {
@@ -95,6 +96,8 @@ const Quiz = () => {
 
   const [optionSelected, setOptionSelected] = useState("");
 
+  const [isQuizEnded, setIsQuizEnded] = useState(false);
+
   const handleSelectedOption = (option, index) => {
     setOptionSelected(option);
 
@@ -132,7 +135,11 @@ const Quiz = () => {
   // Cách 2: dùng useEffect
 
   const goNext = () => {
-    setCurrentQuestion((prev) => prev + 1);
+    if (currentQuestion === quizData.length - 1) {
+      setIsQuizEnded(true);
+    } else {
+      setCurrentQuestion((prev) => prev + 1);
+    }
   };
 
   const goBack = () => {
@@ -151,6 +158,10 @@ const Quiz = () => {
       setOptionSelected("");
     }
   }, [currentQuestion, userAnswers]);
+
+  if (isQuizEnded) {
+    return <Result />;
+  }
 
   return (
     <div>

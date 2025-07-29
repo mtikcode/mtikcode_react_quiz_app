@@ -5,7 +5,7 @@ const Result = ({ score, totalQuestionNum }) => {
     <>
       <h2>Kết Quả</h2>
       <p className="result">
-        Bạn trả lời đúng {`${score} / ${totalQuestionNum}`} câu 👏👏👏
+        Bạn trả lời đúng {score} / {totalQuestionNum} câu 👏👏👏
       </p>
       <button className="restart-button">Làm Lại Quiz</button>
     </>

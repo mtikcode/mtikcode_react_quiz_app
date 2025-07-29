@@ -189,7 +189,7 @@ const Quiz = () => {
           onClick={goNext}
           disabled={!optionSelected}
         >
-          Kế Tiếp
+          {currentQuestion === quizData.length - 1 ? "Hoàn Thành Quiz" : "Kế Tiếp"}
         </button>
       </div>
     </div>

@@ -178,8 +178,18 @@ const Quiz = () => {
       )}
 
       <div className="nav-buttons">
-        <button onClick={goBack}> Quay Lại </button>
-        <button onClick={goNext}> Kế Tiếp </button>
+        <button
+          onClick={goBack}
+          disabled={currentQuestion === 0}
+        >
+          Quay Lại
+        </button>
+        <button
+          onClick={goNext}
+          disabled={!optionSelected}
+        >
+          Kế Tiếp
+        </button>
       </div>
     </div>
   );

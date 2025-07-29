@@ -95,8 +95,16 @@ const Quiz = () => {
 
   const [optionSelected, setOptionSelected] = useState("");
 
-  const handleSelectedOption = (option) => {
+  const handleSelectedOption = (option, index) => {
     setOptionSelected(option);
+
+    // update userAnswers
+    const newUserAnswers = [...userAnswers];
+    newUserAnswers[currentQuestion] = index;
+
+    console.log(newUserAnswers);
+
+    setUserAnswers(newUserAnswers);
   };
 
   return (
@@ -104,20 +112,24 @@ const Quiz = () => {
       <h2>Câu {currentQuestion + 1}</h2>
       <p className="question">{quizData[currentQuestion].question}</p>
 
-      {quizData[currentQuestion].options.map((option) => (
+      {quizData[currentQuestion].options.map((option, index) => (
         <button
           key={option}
           className="option"
-          onClick={() => handleSelectedOption(option)}
+          onClick={() => handleSelectedOption(option, index)}
         >
           {option}
         </button>
       ))}
 
-      {optionSelected === quizData[currentQuestion].answer ? (
-        <p className="correct-answer">Câu trả lời của bạn chính xác</p>
+      {optionSelected ? (
+        optionSelected === quizData[currentQuestion].answer ? (
+          <p className="correct-answer">Câu trả lời của bạn chính xác</p>
+        ) : (
+          <p className="incorrect-answer">Câu trả lời của bạn chưa chính xác</p>
+        )
       ) : (
-        <p className="incorrect-answer">Câu trả lời của bạn chưa chính xác</p>
+        ""
       )}
 
       <div className="nav-buttons">

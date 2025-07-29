@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 const quizData = [
   {
@@ -101,11 +101,56 @@ const Quiz = () => {
     // update userAnswers
     const newUserAnswers = [...userAnswers];
     newUserAnswers[currentQuestion] = index;
-
-    console.log(newUserAnswers);
-
     setUserAnswers(newUserAnswers);
   };
+
+  // Cách 1:
+  // const goNext = () => {
+  //   setCurrentQuestion((prev) => prev + 1); (giai thich tai sao ko dung currentQuestion + 1)
+  //   getSelectedOption(currentQuestion + 1);
+  // };
+
+  // const goBack = () => {
+  //   if (currentQuestion > 0) {
+  //     setCurrentQuestion((prev) => prev - 1);
+  //   }
+
+  //   getSelectedOption(currentQuestion - 1);
+  // };
+
+  // const getSelectedOption = (currentQuestion) => {
+  //   const answer = Number(userAnswers[currentQuestion]);
+  //   const pastOptionSelected = quizData[currentQuestion].options[answer];
+
+  //   if (answer !== undefined) {
+  //     setOptionSelected(pastOptionSelected);
+  //   } else {
+  //     setOptionSelected("");
+  //   }
+  // };
+
+  // Cách 2: dùng useEffect
+
+  const goNext = () => {
+    setCurrentQuestion((prev) => prev + 1);
+  };
+
+  const goBack = () => {
+    if (currentQuestion > 0) {
+      setCurrentQuestion((prev) => prev - 1);
+    }
+  };
+
+  useEffect(() => {
+    const answer = Number(userAnswers[currentQuestion]);
+    const pastOptionSelected = quizData[currentQuestion].options[answer];
+
+    if (answer !== undefined) {
+      setOptionSelected(pastOptionSelected);
+    } else {
+      setOptionSelected("");
+    }
+  }, [currentQuestion, userAnswers]);
 
   return (
     <div>
@@ -133,8 +178,8 @@ const Quiz = () => {
       )}
 
       <div className="nav-buttons">
-        <button> Quay Lại </button>
-        <button> Kế Tiếp </button>
+        <button onClick={goBack}> Quay Lại </button>
+        <button onClick={goNext}> Kế Tiếp </button>
       </div>
     </div>
   );

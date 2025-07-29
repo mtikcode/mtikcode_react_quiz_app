@@ -91,17 +91,20 @@ const Quiz = () => {
     Array.from({ length: quizData.length })
   );
 
+  const [currentQuestion, setCurrentQuestion] = useState(0);
+
   const [optionSelected, setOptionSelected] = useState("");
+
   const handleSelectedOption = (option) => {
     setOptionSelected(option);
   };
 
   return (
     <div>
-      <h2>Question 1</h2>
-      <p className="question">{quizData[0].question}</p>
+      <h2>Câu {currentQuestion + 1}</h2>
+      <p className="question">{quizData[currentQuestion].question}</p>
 
-      {quizData[0].options.map((option) => (
+      {quizData[currentQuestion].options.map((option) => (
         <button
           key={option}
           className="option"
@@ -111,7 +114,7 @@ const Quiz = () => {
         </button>
       ))}
 
-      {optionSelected === quizData[0].answer ? (
+      {optionSelected === quizData[currentQuestion].answer ? (
         <p className="correct-answer">Câu trả lời của bạn chính xác</p>
       ) : (
         <p className="incorrect-answer">Câu trả lời của bạn chưa chính xác</p>

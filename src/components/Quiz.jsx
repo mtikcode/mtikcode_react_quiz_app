@@ -160,7 +160,8 @@ const Quiz = () => {
       {quizData[currentQuestion].options.map((option, index) => (
         <button
           key={option}
-          className="option"
+          className={`option ${optionSelected === option ? "selected" : ""}`}
+          disabled={!!optionSelected && optionSelected !== option}
           onClick={() => handleSelectedOption(option, index)}
         >
           {option}

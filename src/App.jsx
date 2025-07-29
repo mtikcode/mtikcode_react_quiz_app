@@ -1,10 +1,12 @@
 import Quiz from "./components/Quiz";
+import Result from "./components/Result";
 
 function App() {
   return (
     <div className="app-container">
       <h1>Quiz App</h1>
       <Quiz />
+      <Result />
     </div>
   );
 }

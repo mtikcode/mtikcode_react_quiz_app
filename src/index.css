@@ -113,3 +113,8 @@ h2 {
 .incorrect-answer {
   color: oklch(64.5% 0.246 16.439);
 }
+
+p.result {
+  text-align: center;
+  margin: 40px;
+}

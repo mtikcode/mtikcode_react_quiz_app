@@ -1,10 +1,12 @@
 import React from "react";
 
-const Result = () => {
+const Result = ({ score, totalQuestionNum }) => {
   return (
     <>
       <h2>Kết Quả</h2>
-      <p className="result">Bạn trả lời đúng 2/10 câu 👏👏👏</p>
+      <p className="result">
+        Bạn trả lời đúng {`${score} / ${totalQuestionNum}`} câu 👏👏👏
+      </p>
       <button className="restart-button">Làm Lại Quiz</button>
     </>
   );

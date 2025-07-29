@@ -160,7 +160,12 @@ const Quiz = () => {
   }, [currentQuestion, userAnswers]);
 
   if (isQuizEnded) {
-    return <Result />;
+    return (
+      <Result
+        score="2"
+        totalQuestionNum="10"
+      />
+    );
   }
 
   return (

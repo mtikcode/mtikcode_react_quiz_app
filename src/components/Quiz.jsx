@@ -150,6 +150,14 @@ const Quiz = () => {
     }
   };
 
+  const restartQuiz = () => {
+    setUserAnswers(Array.from({ length: quizData.length }));
+    setCurrentQuestion(0);
+    setIsQuizEnded(false);
+    setOptionSelected("");
+    setScore(0);
+  };
+
   // effect for question change
   useEffect(() => {
     const answer = Number(userAnswers[currentQuestion]);
@@ -175,6 +183,7 @@ const Quiz = () => {
       <Result
         score={score}
         totalQuestionNum={quizData.length}
+        restartQuiz={restartQuiz}
       />
     );
   }

@@ -1,3 +1,4 @@
+import CounterDemo from "./components/Conter";
 import Quiz from "./components/Quiz";
 import Result from "./components/Result";
 

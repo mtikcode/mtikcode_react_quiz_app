@@ -101,6 +101,11 @@ const Quiz = () => {
   const [score, setScore] = useState(0);
 
   const handleSelectedOption = (option, index) => {
+    // If this question was never answered before
+    if (option === quizData[currentQuestion].answer) {
+      setScore((prev) => prev + 1);
+    }
+
     setOptionSelected(option);
 
     // update userAnswers
@@ -108,31 +113,6 @@ const Quiz = () => {
     newUserAnswers[currentQuestion] = index;
     setUserAnswers(newUserAnswers);
   };
-
-  // Cách 1:
-  // const goNext = () => {
-  //   setCurrentQuestion((prev) => prev + 1); (giai thich tai sao ko dung currentQuestion + 1)
-  //   getSelectedOption(currentQuestion + 1);
-  // };
-
-  // const goBack = () => {
-  //   if (currentQuestion > 0) {
-  //     setCurrentQuestion((prev) => prev - 1);
-  //   }
-
-  //   getSelectedOption(currentQuestion - 1);
-  // };
-
-  // const getSelectedOption = (currentQuestion) => {
-  //   const answer = Number(userAnswers[currentQuestion]);
-  //   const pastOptionSelected = quizData[currentQuestion].options[answer];
-
-  //   if (answer !== undefined) {
-  //     setOptionSelected(pastOptionSelected);
-  //   } else {
-  //     setOptionSelected("");
-  //   }
-  // };
 
   // Cách 2: dùng useEffect
 
@@ -174,14 +154,6 @@ const Quiz = () => {
       setOptionSelected("");
     }
   }, [currentQuestion]);
-
-  // effect for selectedOption change
-  useEffect(() => {
-    // update score if the ans is correct
-    if (optionSelected === quizData[currentQuestion].answer) {
-      setScore((prev) => prev + 1);
-    }
-  }, [optionSelected]);
 
   if (isQuizEnded) {
     return (

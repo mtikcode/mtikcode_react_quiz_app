@@ -7,6 +7,7 @@ function App() {
     <div className="container">
       <h1>Quiz Vui Lập Trình</h1>
       <Quiz />
+      {/* <CounterDemo /> */}
     </div>
   );
 }
